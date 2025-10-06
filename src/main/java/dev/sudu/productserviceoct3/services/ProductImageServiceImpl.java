@@ -16,7 +16,6 @@ import java.util.Optional;
 @AllArgsConstructor
 public class ProductImageServiceImpl implements ProductImageService {
     private ProductImageRepository productImageRepository;
-    private AuthCommons authCommons;
 
     @Override
     public ProductImage createImage(String token, String image) {
@@ -25,7 +24,7 @@ public class ProductImageServiceImpl implements ProductImageService {
 
     @Override
     public ProductImage getImageById(String token, Long imageId) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
         return productImageRepository.findById(imageId).orElse(null);
@@ -38,7 +37,7 @@ public class ProductImageServiceImpl implements ProductImageService {
 
     @Override
     public ProductImage deleteImageById(String token, Long imageId) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -49,7 +48,7 @@ public class ProductImageServiceImpl implements ProductImageService {
 
     @Override
     public Page<ProductImage> getAllImages(String token, Integer pageNumber, Integer pageSize) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 

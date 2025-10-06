@@ -1,6 +1,5 @@
 package dev.sudu.productserviceoct3.dtos;
 
-import dev.sudu.productserviceoct3.models.Category;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.http.HttpStatusCode;

@@ -24,12 +24,11 @@ public class ProductServiceImpl implements ProductService {
     private ProductRepository productRepository;
     private CategoryRepository categoryRepository;
     private ProductImageRepository productImageRepository;
-    private AuthCommons authCommons;
 
     @Override
     public Product createProduct(String token, String name, String description, Double mrp, Double sellingPrice, List<String> images, Category category) throws AuthenticationException {
         //TODO: check user is logged in and authenticated
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -47,7 +46,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product getProductById(String token, Long productId) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -56,7 +55,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product updateProductById(String token, Long productId, String name, String description, Double mrp, Double sellingPrice, List<String> images, String category) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -76,7 +75,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product updateProductNameById(String token, Long productId, String productName) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -88,7 +87,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product updateProductDescriptionById(String token, Long productId, String productDescription) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -100,7 +99,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product updateProductMrpById(String token, Long productId, Double mrp) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -116,7 +115,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product updateProductSellingPriceById(String token, Long productId, Double sellingPrice) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -132,7 +131,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product updateProductMrpAndSellingPriceById(String token, Long productId, Double mrp, Double sellingPrice) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -149,7 +148,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product updateProductCategoryByProductId(String token, Long productId, Long categoryId) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -162,7 +161,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product updateAllImageOfProductById(String token, Long productId, List<String> images) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -187,7 +186,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product updateSingleProductImageByProductIdAndImageId(String token, Long productId, Long imageId, String newImage) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -203,7 +202,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product removeProductImageByProductIdAndImageId(String token, Long productId, Long imageId) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -218,7 +217,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Page<Product> getAllProducts(String token, Long categoryId, Integer pageNumber, Integer pageSize) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -232,7 +231,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product removeProductById(String token, Long productId) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 

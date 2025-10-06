@@ -18,11 +18,10 @@ import java.util.Optional;
 @AllArgsConstructor
 public class CategoryServiceImpl implements CategoryService {
     private CategoryRepository categoryRepository;
-    private AuthCommons authCommons;
 
     @Override
     public Category createCategory(String token, String name) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -32,7 +31,7 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public Category updateCategoryNameById(String token, Long categoryId, String name) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -48,7 +47,7 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public Category getCategoryById(String token, Long categoryId) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -57,7 +56,7 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public Category deleteCategoryById(String token, Long categoryId) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
@@ -68,7 +67,7 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public Page<Category> getAllCategories(String token, Integer pageNumber, Integer pageSize) throws AuthenticationException {
-        if(!authCommons.validateToken(token)) {
+        if(!AuthCommons.validateToken(token)) {
             throw new AuthenticationException("Invalid token");
         }
 
